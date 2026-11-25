@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="ChibiRes Terminology">
+    <suite name="Standard Suite" code="????" description="Common terms.">
+        <command name="quit" code="aevtquit" description="Quit ChibiRes."/>
+    </suite>
+    <suite name="ChibiRes Suite" code="ChRs" description="Control ChibiRes display sets.">
+        <command name="apply display set" code="ChRsAply" description="Apply a saved display set by name.">
+            <cocoa class="ApplyDisplaySetCommand"/>
+            <direct-parameter type="text" description="The display set name."/>
+            <result type="text" description="The name of the applied display set."/>
+        </command>
+    </suite>
+</dictionary>

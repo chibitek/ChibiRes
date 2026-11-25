@@ -1,0 +1,109 @@
+name: ChibiRes
+options:
+  bundleIdPrefix: com.chibitek
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: DF9FB764AR
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: YES
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Debug:
+      CODE_SIGN_IDENTITY: "Apple Development"
+    Release:
+      CODE_SIGN_IDENTITY: "Developer ID Application"
+      OTHER_CODE_SIGN_FLAGS: "--timestamp"
+packages:
+  ChibiResCore:
+    path: Packages/ChibiResCore
+targets:
+  ChibiRes:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+      - path: Helper/com.chibitek.ChibiRes.Helper.plist
+        buildPhase:
+          copyFiles:
+            destination: wrapper
+            subpath: Contents/Library/LaunchDaemons
+    dependencies:
+      - package: ChibiResCore
+        product: ChibiResCore
+      - target: ChibiResHelper
+        embed: true
+        codeSign: false
+        copy:
+          destination: executables
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ChibiRes
+        CFBundleName: ChibiRes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSUIElement: true
+        NSAppleScriptEnabled: true
+        OSAScriptingDefinition: ChibiRes.sdef
+        NSHumanReadableCopyright: "© 2026 Chibitek"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chibitek.ChibiRes
+        PRODUCT_NAME: ChibiRes
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+  ChibiResHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Helper
+        excludes:
+          - "*.plist"
+    dependencies:
+      - package: ChibiResCore
+        product: ChibiResXPC
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chibitek.ChibiRes.Helper
+        PRODUCT_NAME: ChibiResHelper
+        GENERATE_INFOPLIST_FILE: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        SKIP_INSTALL: YES
+  ChibiResTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Packages/ChibiResCore/Tests/ChibiResCoreTests
+    dependencies:
+      - package: ChibiResCore
+        product: ChibiResCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chibitek.ChibiResTests
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_IDENTITY: "Apple Development"
+schemes:
+  ChibiRes:
+    build:
+      targets:
+        ChibiRes: all
+        ChibiResTests: [test]
+    test:
+      targets:
+        - ChibiResTests
+    run:
+      config: Debug
+    archive:
+      config: Release

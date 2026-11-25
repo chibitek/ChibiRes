@@ -1,0 +1,712 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03C252032645F3E149EDCB1F /* ArrangementCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDC29BE55283F81846C9743F /* ArrangementCanvas.swift */; };
+		08CF8FFE1799E2D5EA504E9C /* DisplaySetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9AD91B245559533D20BAE28 /* DisplaySetsView.swift */; };
+		105CEAABA7512F736068DE55 /* ChibiResApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346111CD50F073DE79012A14 /* ChibiResApp.swift */; };
+		2026B161D1161B4BCF548697 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D74067F2729763B58C7F75 /* SettingsView.swift */; };
+		26E32F5C8D975CE79D3A3DE6 /* DisplayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA11891CCA55B3491C1452AC /* DisplayDetailView.swift */; };
+		285B154A6A73C5CDD2D2F9B5 /* ChibiResHelper in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 5E478032D3BBB847455EF9A5 /* ChibiResHelper */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		31805BAE4AF6A632FF4DEC0D /* CustomResolutionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E649434E4513234902857D28 /* CustomResolutionsView.swift */; };
+		4493CCD7AE28284CF70B7672 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9818677338F6913AF78922FA /* ModelTests.swift */; };
+		49E797E7A174F380CAEACABE /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395A9FFF822F9F56BAEFBFE7 /* Brand.swift */; };
+		4EFAAA1B4AD2E71762E962DA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3D6F907A84070DB85F037A64 /* Assets.xcassets */; };
+		5ED85AF880694A967663740F /* ConfirmModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177F48CD801583EF76D054F8 /* ConfirmModeView.swift */; };
+		67D24C5ABF8FB2C2992F30D4 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE38B14E0D3FF46241617E61 /* AppModel.swift */; };
+		77E89D3127870B0C419B7024 /* HotkeyCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EC16241831D93E86D4D884 /* HotkeyCenter.swift */; };
+		77EEC3F6130C221D0125C17E /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFA4D43F14ABE8F51F7FB51 /* MainWindow.swift */; };
+		8F0513F02E0E5119DF314A45 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9E19A5D653986C8631B952 /* Intents.swift */; };
+		95EEA36D637EEB38FC355854 /* EDIDTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58DE4B7012EA4EB6A6F58C3 /* EDIDTests.swift */; };
+		96BCFCCE299F9BFC1DEC6B07 /* ChibiResCore in Frameworks */ = {isa = PBXBuildFile; productRef = 05BDEF5CDD971FD808AD4038 /* ChibiResCore */; };
+		A196BBA0653575BC94D75A9B /* Scripting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EFEB3F725B2BB2940CE2DF /* Scripting.swift */; };
+		A23841C7C993B0AD7835530C /* MenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876B485612D7F79F7A3538B9 /* MenuContent.swift */; };
+		A89EF034CD46CD266A4461A7 /* ChibiResCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0A1F972057A70A1728D99D0C /* ChibiResCore */; };
+		AB2BD74FB057DDD4E422505F /* ChibiRes.sdef in Resources */ = {isa = PBXBuildFile; fileRef = 725AACB5C5417A8A7913CC7C /* ChibiRes.sdef */; };
+		AC9A195C0047A55FCC6F16F1 /* com.chibitek.ChibiRes.Helper.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = E88E24B47A8E02A08E247298 /* com.chibitek.ChibiRes.Helper.plist */; };
+		B2391E91DEDA34515077EF7F /* AppRulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F062858D519E49BA5F61D2 /* AppRulesView.swift */; };
+		F16A89C8340E6C10A31B00E4 /* ChibiResXPC in Frameworks */ = {isa = PBXBuildFile; productRef = 4A3A95BAB7EAD661CECB47FC /* ChibiResXPC */; };
+		F3A2D45F2CA070BCFFE0FA08 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 578A7999FCA0A1A96E992FA9 /* main.swift */; };
+		F4F6AC062FFCC1187C72B087 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AEEE74938114DA66897C6C7 /* HistoryView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0AFB075273679CA7CAECB239 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1007D0848E91DCAE21E4FCEE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6940E4BD917AB84337798EA9;
+			remoteInfo = ChibiResHelper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5F812DFCA9C9967217630F3D /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+				AC9A195C0047A55FCC6F16F1 /* com.chibitek.ChibiRes.Helper.plist in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		676D9D648313007D717EB705 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				285B154A6A73C5CDD2D2F9B5 /* ChibiResHelper in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		07F062858D519E49BA5F61D2 /* AppRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRulesView.swift; sourceTree = "<group>"; };
+		0D9E19A5D653986C8631B952 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		10EC16241831D93E86D4D884 /* HotkeyCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyCenter.swift; sourceTree = "<group>"; };
+		16EFEB3F725B2BB2940CE2DF /* Scripting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scripting.swift; sourceTree = "<group>"; };
+		177F48CD801583EF76D054F8 /* ConfirmModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmModeView.swift; sourceTree = "<group>"; };
+		346111CD50F073DE79012A14 /* ChibiResApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChibiResApp.swift; sourceTree = "<group>"; };
+		395A9FFF822F9F56BAEFBFE7 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		3D6F907A84070DB85F037A64 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3E15CFFAF9FD70CDCCC452A6 /* ChibiResTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChibiResTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		578A7999FCA0A1A96E992FA9 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		5E478032D3BBB847455EF9A5 /* ChibiResHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = ChibiResHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FAC3A838DF375BDC1866A7F /* ChibiRes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChibiRes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		725AACB5C5417A8A7913CC7C /* ChibiRes.sdef */ = {isa = PBXFileReference; path = ChibiRes.sdef; sourceTree = "<group>"; };
+		7AEEE74938114DA66897C6C7 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		876B485612D7F79F7A3538B9 /* MenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContent.swift; sourceTree = "<group>"; };
+		8CB69CE7CD244E381D7F7FBA /* ChibiResCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ChibiResCore; path = Packages/ChibiResCore; sourceTree = SOURCE_ROOT; };
+		8DFA4D43F14ABE8F51F7FB51 /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
+		9818677338F6913AF78922FA /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		BA11891CCA55B3491C1452AC /* DisplayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayDetailView.swift; sourceTree = "<group>"; };
+		BE38B14E0D3FF46241617E61 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		D9D74067F2729763B58C7F75 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E649434E4513234902857D28 /* CustomResolutionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomResolutionsView.swift; sourceTree = "<group>"; };
+		E88E24B47A8E02A08E247298 /* com.chibitek.ChibiRes.Helper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = com.chibitek.ChibiRes.Helper.plist; sourceTree = "<group>"; };
+		E9AD91B245559533D20BAE28 /* DisplaySetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySetsView.swift; sourceTree = "<group>"; };
+		EDC29BE55283F81846C9743F /* ArrangementCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrangementCanvas.swift; sourceTree = "<group>"; };
+		F58DE4B7012EA4EB6A6F58C3 /* EDIDTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EDIDTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8E31B0A609995805050773D1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A89EF034CD46CD266A4461A7 /* ChibiResCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC082AF102EE96ADB7BC140C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F16A89C8340E6C10A31B00E4 /* ChibiResXPC in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B99F654313B80F6FFC95F833 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96BCFCCE299F9BFC1DEC6B07 /* ChibiResCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1DC9D14285D252A1FAB54699 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				36E768DD64C33BDB6C63F09C /* Resources */,
+				CEA33A648F5EBB7F57E8149C /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		36E768DD64C33BDB6C63F09C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3D6F907A84070DB85F037A64 /* Assets.xcassets */,
+				725AACB5C5417A8A7913CC7C /* ChibiRes.sdef */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		49B7322A21076ADE7E6EC938 /* ChibiResCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				F58DE4B7012EA4EB6A6F58C3 /* EDIDTests.swift */,
+				9818677338F6913AF78922FA /* ModelTests.swift */,
+			);
+			path = ChibiResCoreTests;
+			sourceTree = "<group>";
+		};
+		526F68BBE068B05BC929BF76 /* ChibiResCore */ = {
+			isa = PBXGroup;
+			children = (
+				81A3DCB77E10C58083A9DAA4 /* Tests */,
+			);
+			path = ChibiResCore;
+			sourceTree = "<group>";
+		};
+		76667B86EB9BAFFA0EA20EA8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5FAC3A838DF375BDC1866A7F /* ChibiRes.app */,
+				5E478032D3BBB847455EF9A5 /* ChibiResHelper */,
+				3E15CFFAF9FD70CDCCC452A6 /* ChibiResTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7952CD22112D7E1DA82AC406 /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				E88E24B47A8E02A08E247298 /* com.chibitek.ChibiRes.Helper.plist */,
+				578A7999FCA0A1A96E992FA9 /* main.swift */,
+			);
+			path = Helper;
+			sourceTree = "<group>";
+		};
+		7C9153B05C760DEF7BDE1BA5 = {
+			isa = PBXGroup;
+			children = (
+				1DC9D14285D252A1FAB54699 /* App */,
+				7952CD22112D7E1DA82AC406 /* Helper */,
+				E8499D23A1027001912DDD5D /* Packages */,
+				76667B86EB9BAFFA0EA20EA8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		81A3DCB77E10C58083A9DAA4 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				49B7322A21076ADE7E6EC938 /* ChibiResCoreTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		CEA33A648F5EBB7F57E8149C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BE38B14E0D3FF46241617E61 /* AppModel.swift */,
+				07F062858D519E49BA5F61D2 /* AppRulesView.swift */,
+				EDC29BE55283F81846C9743F /* ArrangementCanvas.swift */,
+				395A9FFF822F9F56BAEFBFE7 /* Brand.swift */,
+				346111CD50F073DE79012A14 /* ChibiResApp.swift */,
+				177F48CD801583EF76D054F8 /* ConfirmModeView.swift */,
+				E649434E4513234902857D28 /* CustomResolutionsView.swift */,
+				BA11891CCA55B3491C1452AC /* DisplayDetailView.swift */,
+				E9AD91B245559533D20BAE28 /* DisplaySetsView.swift */,
+				7AEEE74938114DA66897C6C7 /* HistoryView.swift */,
+				10EC16241831D93E86D4D884 /* HotkeyCenter.swift */,
+				0D9E19A5D653986C8631B952 /* Intents.swift */,
+				8DFA4D43F14ABE8F51F7FB51 /* MainWindow.swift */,
+				876B485612D7F79F7A3538B9 /* MenuContent.swift */,
+				16EFEB3F725B2BB2940CE2DF /* Scripting.swift */,
+				D9D74067F2729763B58C7F75 /* SettingsView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E8499D23A1027001912DDD5D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8CB69CE7CD244E381D7F7FBA /* ChibiResCore */,
+				526F68BBE068B05BC929BF76 /* ChibiResCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6940E4BD917AB84337798EA9 /* ChibiResHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B18739B3BBAFA63BE310207 /* Build configuration list for PBXNativeTarget "ChibiResHelper" */;
+			buildPhases = (
+				3631E5AFBF85B1F67BF94E4D /* Sources */,
+				AC082AF102EE96ADB7BC140C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChibiResHelper;
+			packageProductDependencies = (
+				4A3A95BAB7EAD661CECB47FC /* ChibiResXPC */,
+			);
+			productName = ChibiResHelper;
+			productReference = 5E478032D3BBB847455EF9A5 /* ChibiResHelper */;
+			productType = "com.apple.product-type.tool";
+		};
+		B087CB67B358771D2D78CBD4 /* ChibiResTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2010B43F449235C38BD2F68F /* Build configuration list for PBXNativeTarget "ChibiResTests" */;
+			buildPhases = (
+				9E4DA43DCDFBC61AA2469FA6 /* Sources */,
+				8E31B0A609995805050773D1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChibiResTests;
+			packageProductDependencies = (
+				0A1F972057A70A1728D99D0C /* ChibiResCore */,
+			);
+			productName = ChibiResTests;
+			productReference = 3E15CFFAF9FD70CDCCC452A6 /* ChibiResTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BA3A47FB497390B579C3CB1B /* ChibiRes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C017D2DD34A0025C34AC1FA /* Build configuration list for PBXNativeTarget "ChibiRes" */;
+			buildPhases = (
+				4560423D2711295DD3E77818 /* Sources */,
+				91696BB56A529CA6D537FAE6 /* Resources */,
+				5F812DFCA9C9967217630F3D /* CopyFiles */,
+				B99F654313B80F6FFC95F833 /* Frameworks */,
+				676D9D648313007D717EB705 /* Embed Dependencies */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1CABDC86559817028AC72066 /* PBXTargetDependency */,
+			);
+			name = ChibiRes;
+			packageProductDependencies = (
+				05BDEF5CDD971FD808AD4038 /* ChibiResCore */,
+			);
+			productName = ChibiRes;
+			productReference = 5FAC3A838DF375BDC1866A7F /* ChibiRes.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1007D0848E91DCAE21E4FCEE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					6940E4BD917AB84337798EA9 = {
+						DevelopmentTeam = DF9FB764AR;
+						ProvisioningStyle = Manual;
+					};
+					B087CB67B358771D2D78CBD4 = {
+						DevelopmentTeam = DF9FB764AR;
+						ProvisioningStyle = Manual;
+					};
+					BA3A47FB497390B579C3CB1B = {
+						DevelopmentTeam = DF9FB764AR;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 21486C28FF41068C5792B09D /* Build configuration list for PBXProject "ChibiRes" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7C9153B05C760DEF7BDE1BA5;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C34AE2CBAC3450E993D33C18 /* XCLocalSwiftPackageReference "Packages/ChibiResCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 76667B86EB9BAFFA0EA20EA8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BA3A47FB497390B579C3CB1B /* ChibiRes */,
+				6940E4BD917AB84337798EA9 /* ChibiResHelper */,
+				B087CB67B358771D2D78CBD4 /* ChibiResTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		91696BB56A529CA6D537FAE6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EFAAA1B4AD2E71762E962DA /* Assets.xcassets in Resources */,
+				AB2BD74FB057DDD4E422505F /* ChibiRes.sdef in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3631E5AFBF85B1F67BF94E4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3A2D45F2CA070BCFFE0FA08 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4560423D2711295DD3E77818 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67D24C5ABF8FB2C2992F30D4 /* AppModel.swift in Sources */,
+				B2391E91DEDA34515077EF7F /* AppRulesView.swift in Sources */,
+				03C252032645F3E149EDCB1F /* ArrangementCanvas.swift in Sources */,
+				49E797E7A174F380CAEACABE /* Brand.swift in Sources */,
+				105CEAABA7512F736068DE55 /* ChibiResApp.swift in Sources */,
+				5ED85AF880694A967663740F /* ConfirmModeView.swift in Sources */,
+				31805BAE4AF6A632FF4DEC0D /* CustomResolutionsView.swift in Sources */,
+				26E32F5C8D975CE79D3A3DE6 /* DisplayDetailView.swift in Sources */,
+				08CF8FFE1799E2D5EA504E9C /* DisplaySetsView.swift in Sources */,
+				F4F6AC062FFCC1187C72B087 /* HistoryView.swift in Sources */,
+				77E89D3127870B0C419B7024 /* HotkeyCenter.swift in Sources */,
+				8F0513F02E0E5119DF314A45 /* Intents.swift in Sources */,
+				77EEC3F6130C221D0125C17E /* MainWindow.swift in Sources */,
+				A23841C7C993B0AD7835530C /* MenuContent.swift in Sources */,
+				A196BBA0653575BC94D75A9B /* Scripting.swift in Sources */,
+				2026B161D1161B4BCF548697 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E4DA43DCDFBC61AA2469FA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95EEA36D637EEB38FC355854 /* EDIDTests.swift in Sources */,
+				4493CCD7AE28284CF70B7672 /* ModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1CABDC86559817028AC72066 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6940E4BD917AB84337798EA9 /* ChibiResHelper */;
+			targetProxy = 0AFB075273679CA7CAECB239 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2AE754A26A0CAFC0D3945605 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chibitek.ChibiRes.Helper;
+				PRODUCT_NAME = ChibiResHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		34A7B5C01121F63A74876CAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chibitek.ChibiRes.Helper;
+				PRODUCT_NAME = ChibiResHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		7664DEDB9461AAD61CB499FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chibitek.ChibiRes;
+				PRODUCT_NAME = ChibiRes;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		8CA3A4D00FA5D17E31430D9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = DF9FB764AR;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		BD0A7C31CE390A531FDB89E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = DF9FB764AR;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		CA33535C012E9CCADCC94CBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chibitek.ChibiRes;
+				PRODUCT_NAME = ChibiRes;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D7BEA62BF35180B5BACD39F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chibitek.ChibiResTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F3196FF1E88FAAB939324532 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chibitek.ChibiResTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2010B43F449235C38BD2F68F /* Build configuration list for PBXNativeTarget "ChibiResTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3196FF1E88FAAB939324532 /* Debug */,
+				D7BEA62BF35180B5BACD39F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		21486C28FF41068C5792B09D /* Build configuration list for PBXProject "ChibiRes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA3A4D00FA5D17E31430D9A /* Debug */,
+				BD0A7C31CE390A531FDB89E4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5C017D2DD34A0025C34AC1FA /* Build configuration list for PBXNativeTarget "ChibiRes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA33535C012E9CCADCC94CBB /* Debug */,
+				7664DEDB9461AAD61CB499FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7B18739B3BBAFA63BE310207 /* Build configuration list for PBXNativeTarget "ChibiResHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2AE754A26A0CAFC0D3945605 /* Debug */,
+				34A7B5C01121F63A74876CAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C34AE2CBAC3450E993D33C18 /* XCLocalSwiftPackageReference "Packages/ChibiResCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ChibiResCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		05BDEF5CDD971FD808AD4038 /* ChibiResCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ChibiResCore;
+		};
+		0A1F972057A70A1728D99D0C /* ChibiResCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ChibiResCore;
+		};
+		4A3A95BAB7EAD661CECB47FC /* ChibiResXPC */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ChibiResXPC;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1007D0848E91DCAE21E4FCEE /* Project object */;
+}
