@@ -202,14 +202,28 @@ struct ControlsPanel: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Layout").font(.headline).foregroundStyle(Brand.deepTeal)
                 LabeledContent("Rotation") {
-                    Picker("", selection: Binding(get: { Int(display.rotation) }, set: { model.setRotation($0, display: display) })) {
+                    let currentRotation = Int(display.rotation.rounded())
+                    Picker("", selection: Binding(
+                        get: { currentRotation },
+                        set: { newValue in
+                            guard newValue != currentRotation else { return }
+                            model.setRotation(newValue, display: display)
+                        }
+                    )) {
                         ForEach([0, 90, 180, 270], id: \.self) { Text("\($0)°").tag($0) }
                     }
                     .pickerStyle(.segmented).labelsHidden().frame(width: 240)
-                    .disabled(!RotationService.isAvailable)
+                    .disabled(!RotationService.isAvailable || !RotationService.canRotate(display.id))
                 }
                 LabeledContent("Mirroring") {
-                    Picker("", selection: Binding(get: { display.mirrorOf ?? 0 }, set: { id in model.setMirroring(display, master: model.displays.first { $0.id == id }) })) {
+                    let currentMirror = display.mirrorOf ?? 0
+                    Picker("", selection: Binding(
+                        get: { currentMirror },
+                        set: { id in
+                            guard id != currentMirror else { return }
+                            model.setMirroring(display, master: model.displays.first { $0.id == id })
+                        }
+                    )) {
                         Text("Off").tag(CGDirectDisplayID(0))
                         ForEach(model.displays.filter { $0.id != display.id && !$0.isMirrored }) { Text("Mirror \($0.name)").tag($0.id) }
                     }

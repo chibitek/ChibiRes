@@ -10,12 +10,12 @@ struct ConfirmModeView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "display").font(.title2).foregroundStyle(Brand.brightTeal)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Keep this resolution?").font(.headline)
-                        Text("\(pending.displayName) is now \(pending.applied.resolutionLabel). Reverting to \(pending.previous.resolutionLabel) in \(pending.secondsLeft) s.")
+                        Text(pending.kind.title).font(.headline)
+                        Text("\(pending.kind.summary(displayName: pending.displayName)) in \(pending.secondsLeft) s.")
                             .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                ProgressView(value: Double(pending.secondsLeft), total: 15).tint(Brand.amber)
+                ProgressView(value: Double(pending.secondsLeft), total: Double(pending.totalSeconds)).tint(Brand.amber)
                 HStack {
                     Spacer()
                     Button("Revert") { model.revertPendingMode() }.keyboardShortcut(.cancelAction)

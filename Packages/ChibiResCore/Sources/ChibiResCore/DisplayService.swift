@@ -69,14 +69,32 @@ public enum DisplayService {
         }.sorted { ($0.isMain ? 0 : 1, $0.bounds.minX) < ($1.isMain ? 0 : 1, $1.bounds.minX) }
     }
 
+    public static func modesMatch(_ lhs: DisplayMode, _ rhs: DisplayMode) -> Bool {
+        lhs.modeNumber == rhs.modeNumber &&
+        lhs.width == rhs.width &&
+        lhs.height == rhs.height &&
+        lhs.pixelWidth == rhs.pixelWidth &&
+        lhs.pixelHeight == rhs.pixelHeight &&
+        abs(lhs.refreshRate - rhs.refreshRate) < 0.5
+    }
+
     public static func currentMode(of display: CGDirectDisplayID) -> DisplayMode? {
-        guard let mode = CGDisplayCopyDisplayMode(display) else { return nil }
-        var result = convert(mode)
+        guard CGDisplayIsActive(display) != 0 else { return nil }
+        if let mode = CGDisplayCopyDisplayMode(display) {
+            var result = convert(mode)
+            if let get = PrivateAPI.getCurrentMode {
+                var number: Int32 = 0
+                if get(display, &number) == 0 { result.modeNumber = number }
+            }
+            return result
+        }
         if let get = PrivateAPI.getCurrentMode {
             var number: Int32 = 0
-            if get(display, &number) == 0 { result.modeNumber = number }
+            if get(display, &number) == 0 {
+                return allModes(of: display).first { $0.modeNumber == number }
+            }
         }
-        return result
+        return nil
     }
 
     private static func cgModes(of display: CGDirectDisplayID) -> [CGDisplayMode] {
@@ -102,7 +120,8 @@ public enum DisplayService {
         var hidden: [DisplayMode] = []
         for index in 0..<count {
             let ok = buffer.withUnsafeMutableBytes { raw in
-                describe(display, index, raw.baseAddress!, RawModeDescription.length) == 0
+                guard let base = raw.baseAddress else { return false }
+                return describe(display, index, base, RawModeDescription.length) == 0
             }
             guard ok, let description = buffer.withUnsafeBytes({ RawModeDescription(bytes: $0) }) else { continue }
             if !visibleNumbers.contains(description.modeNumber) { hidden.append(description.mode) }
@@ -139,6 +158,7 @@ public enum DisplayService {
     }
 
     public static func setMode(_ mode: DisplayMode, on display: CGDirectDisplayID, persistence: ConfigurePersistence = .permanent) throws {
+        if let current = currentMode(of: display), modesMatch(current, mode) { return }
         if let cgMode = cgModes(of: display).first(where: { $0.ioDisplayModeID == mode.modeNumber && $0.width == mode.width && $0.pixelWidth == mode.pixelWidth }) {
             try withConfiguration(persistence: persistence) { config in
                 let result = CGConfigureDisplayWithDisplayMode(config, display, cgMode, nil)
@@ -154,6 +174,8 @@ public enum DisplayService {
     }
 
     public static func setOrigin(_ origin: CGPoint, for display: CGDirectDisplayID) throws {
+        let current = CGDisplayBounds(display).origin
+        if abs(current.x - origin.x) < 0.5 && abs(current.y - origin.y) < 0.5 { return }
         try withConfiguration(persistence: .permanent) { config in
             let result = CGConfigureDisplayOrigin(config, display, Int32(origin.x.rounded()), Int32(origin.y.rounded()))
             guard result == .success else { throw DisplayError.cg("CGConfigureDisplayOrigin", result) }
@@ -161,8 +183,14 @@ public enum DisplayService {
     }
 
     public static func setOrigins(_ origins: [CGDirectDisplayID: CGPoint]) throws {
+        let changed = origins.filter { display, origin in
+            guard CGDisplayIsActive(display) != 0 else { return false }
+            let current = CGDisplayBounds(display).origin
+            return abs(current.x - origin.x) >= 0.5 || abs(current.y - origin.y) >= 0.5
+        }
+        guard !changed.isEmpty else { return }
         try withConfiguration(persistence: .permanent) { config in
-            for (display, origin) in origins {
+            for (display, origin) in changed {
                 let result = CGConfigureDisplayOrigin(config, display, Int32(origin.x.rounded()), Int32(origin.y.rounded()))
                 guard result == .success else { throw DisplayError.cg("CGConfigureDisplayOrigin", result) }
             }
@@ -170,15 +198,22 @@ public enum DisplayService {
     }
 
     public static func mirror(_ display: CGDirectDisplayID, of master: CGDirectDisplayID?) throws {
+        if let master, master == display {
+            throw DisplayError.notSupported("Mirroring a display to itself")
+        }
+        let target = master ?? kCGNullDirectDisplay
+        if CGDisplayMirrorsDisplay(display) == target { return }
         try withConfiguration(persistence: .permanent) { config in
-            let result = CGConfigureDisplayMirrorOfDisplay(config, display, master ?? kCGNullDirectDisplay)
+            let result = CGConfigureDisplayMirrorOfDisplay(config, display, target)
             guard result == .success else { throw DisplayError.cg("CGConfigureDisplayMirrorOfDisplay", result) }
         }
     }
 
     public static func mirrorAll(to master: CGDirectDisplayID) throws {
+        let targets = onlineDisplayIDs().filter { $0 != master && CGDisplayMirrorsDisplay($0) != master }
+        guard !targets.isEmpty else { return }
         try withConfiguration(persistence: .permanent) { config in
-            for display in onlineDisplayIDs() where display != master {
+            for display in targets {
                 let result = CGConfigureDisplayMirrorOfDisplay(config, display, master)
                 guard result == .success else { throw DisplayError.cg("CGConfigureDisplayMirrorOfDisplay", result) }
             }
@@ -186,27 +221,62 @@ public enum DisplayService {
     }
 
     public static func stopAllMirroring() throws {
+        let mirrored = onlineDisplayIDs().filter { CGDisplayMirrorsDisplay($0) != kCGNullDirectDisplay }
+        guard !mirrored.isEmpty else { return }
         try withConfiguration(persistence: .permanent) { config in
-            for display in onlineDisplayIDs() where CGDisplayMirrorsDisplay(display) != kCGNullDirectDisplay {
+            for display in mirrored {
                 let result = CGConfigureDisplayMirrorOfDisplay(config, display, kCGNullDirectDisplay)
                 guard result == .success else { throw DisplayError.cg("CGConfigureDisplayMirrorOfDisplay", result) }
             }
         }
     }
 
+    public static func snapshotModes(excluding: CGDirectDisplayID? = nil) -> [CGDirectDisplayID: DisplayMode] {
+        var snapshot: [CGDirectDisplayID: DisplayMode] = [:]
+        for id in activeDisplayIDs() where id != excluding && CGDisplayMirrorsDisplay(id) == kCGNullDirectDisplay {
+            if let mode = currentMode(of: id) { snapshot[id] = mode }
+        }
+        return snapshot
+    }
+
+    public static func restoreModes(_ snapshot: [CGDirectDisplayID: DisplayMode], persistence: ConfigurePersistence = .permanent) throws {
+        for (id, mode) in snapshot {
+            guard activeDisplayIDs().contains(id), CGDisplayMirrorsDisplay(id) == kCGNullDirectDisplay else { continue }
+            guard let current = currentMode(of: id) else { continue }
+            if modesMatch(current, mode) { continue }
+            try setMode(mode, on: id, persistence: persistence)
+        }
+    }
+
+    public static func waitForEnabledState(_ enabled: Bool, display: CGDirectDisplayID, timeout: TimeInterval = 1.5) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if (CGDisplayIsActive(display) != 0) == enabled { return }
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+    }
+
     public static func setEnabled(_ enabled: Bool, display: CGDirectDisplayID) throws {
+        if (CGDisplayIsActive(display) != 0) == enabled { return }
         if !enabled {
             let remaining = activeDisplayIDs().filter { $0 != display && CGDisplayMirrorsDisplay($0) == kCGNullDirectDisplay }
             guard !remaining.isEmpty else { throw DisplayError.wouldDisableLastDisplay }
         }
         guard let configure = PrivateAPI.configureEnabled else { throw DisplayError.privateAPIUnavailable("CGSConfigureDisplayEnabled") }
+        let preserved = snapshotModes(excluding: display)
         try withConfiguration(persistence: .permanent) { config in
             let result = configure(config, display, enabled)
             guard result == 0 else { throw DisplayError.cg("CGSConfigureDisplayEnabled", CGError(rawValue: result) ?? .failure) }
         }
+        waitForEnabledState(enabled, display: display)
+        try restoreModes(preserved)
     }
 
     public static func setMain(_ display: CGDirectDisplayID) throws {
+        if CGDisplayIsMain(display) != 0 { return }
+        guard CGDisplayIsActive(display) != 0 else {
+            throw DisplayError.notSupported("Making an inactive display main")
+        }
         let current = CGDisplayBounds(display).origin
         var origins: [CGDirectDisplayID: CGPoint] = [:]
         for id in activeDisplayIDs() {

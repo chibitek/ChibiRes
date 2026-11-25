@@ -187,18 +187,23 @@ public enum DisplaySetMatcher {
 
 @MainActor
 public enum DisplaySetEngine {
-    public static func capture(name: String) -> DisplaySet {
-        let entries = DisplayService.displays().filter(\.isActive).compactMap { display -> DisplaySetEntry? in
-            guard let mode = display.currentMode else { return nil }
-            return DisplaySetEntry(identity: display.identity, displayName: display.name, width: mode.width, height: mode.height, hiDPI: mode.isHiDPI, refreshRate: mode.refreshRate, origin: display.bounds.origin, rotation: Int(display.rotation))
+    public static func capture(name: String, using backend: any DisplayBackend = LiveDisplayBackend()) -> DisplaySet {
+        let entries = backend.displays().filter(\.isActive).compactMap { display -> DisplaySetEntry? in
+            guard let mode = display.currentMode ?? backend.currentMode(of: display.id) else { return nil }
+            return DisplaySetEntry(identity: display.identity, displayName: display.name, width: mode.width, height: mode.height, hiDPI: mode.isHiDPI, refreshRate: mode.refreshRate, origin: display.bounds.origin, rotation: Int(display.rotation.rounded()))
         }
         return DisplaySet(name: name, entries: entries)
     }
 
     @discardableResult
     public static func apply(_ set: DisplaySet, persistence: ConfigurePersistence = .permanent) -> [String] {
+        apply(set, using: LiveDisplayBackend(), persistence: persistence)
+    }
+
+    @discardableResult
+    public static func apply(_ set: DisplaySet, using backend: any DisplayBackend, persistence: ConfigurePersistence = .permanent) -> [String] {
         var problems: [String] = []
-        let displays = DisplayService.displays()
+        let displays = backend.displays()
         var origins: [CGDirectDisplayID: CGPoint] = [:]
         for entry in set.entries {
             guard let identity = DisplaySetMatcher.match(entry.identity, in: displays.map(\.identity)),
@@ -206,20 +211,26 @@ public enum DisplaySetEngine {
                 problems.append("\(entry.displayName) is not connected")
                 continue
             }
-            if let mode = DisplaySetMatcher.bestMode(for: entry, in: DisplayService.allModes(of: display.id)) {
-                if display.currentMode?.modeNumber != mode.modeNumber {
-                    do { try DisplayService.setMode(mode, on: display.id, persistence: persistence) } catch { problems.append("\(entry.displayName): \(error.localizedDescription)") }
+            if let mode = DisplaySetMatcher.bestMode(for: entry, in: backend.allModes(of: display.id)) {
+                let current = display.currentMode ?? backend.currentMode(of: display.id)
+                let alreadyMatches = current.map { DisplayService.modesMatch($0, mode) } ?? false
+                if !alreadyMatches {
+                    do { try backend.setMode(mode, on: display.id, persistence: persistence) } catch { problems.append("\(entry.displayName): \(error.localizedDescription)") }
                 }
             } else {
                 problems.append("\(entry.displayName): \(entry.summary) is not available")
             }
-            if let rotation = entry.rotation, Int(display.rotation) != rotation {
-                do { try RotationService.setRotation(rotation, display: display.id) } catch { problems.append("\(entry.displayName): \(error.localizedDescription)") }
+            if let rotation = entry.rotation, Int(display.rotation.rounded()) != rotation {
+                do { try backend.setRotation(rotation, display: display.id) } catch { problems.append("\(entry.displayName): \(error.localizedDescription)") }
             }
             if let origin = entry.origin { origins[display.id] = origin }
         }
-        if origins.count > 1 {
-            do { try DisplayService.setOrigins(origins) } catch { problems.append(error.localizedDescription) }
+        let changedOrigins = origins.filter { id, origin in
+            guard let display = displays.first(where: { $0.id == id }) else { return true }
+            return abs(display.bounds.minX - origin.x) >= 0.5 || abs(display.bounds.minY - origin.y) >= 0.5
+        }
+        if !changedOrigins.isEmpty && origins.count > 1 {
+            do { try backend.setOrigins(changedOrigins) } catch { problems.append(error.localizedDescription) }
         }
         return problems
     }

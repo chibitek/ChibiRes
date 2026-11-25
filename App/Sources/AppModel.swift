@@ -8,6 +8,11 @@ extension Notification.Name {
     static let chibiResDisplaysChanged = Notification.Name("ChibiResDisplaysChanged")
 }
 
+private func displayReconfigurationCallback(_ display: CGDirectDisplayID, _ flags: CGDisplayChangeSummaryFlags, _ userInfo: UnsafeMutableRawPointer?) {
+    guard !flags.contains(.beginConfigurationFlag) else { return }
+    NotificationCenter.default.post(name: .chibiResDisplaysChanged, object: nil)
+}
+
 @MainActor
 @Observable
 final class AppModel {
@@ -18,49 +23,65 @@ final class AppModel {
     var selectedDisplayID: CGDirectDisplayID?
     var document: ChibiResDocument
     var lastError: String?
-    var pendingRevert: PendingRevert?
+    var pendingRevert: PendingDisplayChange?
     var launchAtLogin: Bool = SMAppService.mainApp.status == .enabled
     var helperStatus: HelperStatus = .unknown
     private(set) var failedHotkeys: [Hotkey] = []
 
     private let store = DocumentStore.standard
-    private var revertTimer: Timer?
+    private let sessionController = DisplaySessionController()
     private var ruleSnapshots: [String: DisplaySet] = [:]
     private var observers: [NSObjectProtocol] = []
     private var refreshScheduled = false
+    private var reconfigRegistered = false
     private var panel: NSPanel?
-
-    struct PendingRevert: Equatable {
-        var displayID: CGDirectDisplayID
-        var displayName: String
-        var previous: DisplayMode
-        var applied: DisplayMode
-        var secondsLeft: Int
-    }
 
     private init() {
         document = store.load()
+        sessionController.onPendingChangeUpdated = { [weak self] pending in
+            guard let self else { return }
+            self.pendingRevert = pending
+            if pending != nil {
+                self.showConfirmationPanel()
+            } else {
+                self.panel?.orderOut(nil)
+            }
+        }
+        sessionController.onLog = { [weak self] message in
+            self?.log(message)
+        }
+
         refresh()
         selectedDisplayID = displays.first?.id
         helperStatus = HelperClient.shared.status
-        CGDisplayRegisterReconfigurationCallback({ _, flags, _ in
-            if !flags.contains(.beginConfigurationFlag) {
-                NotificationCenter.default.post(name: .chibiResDisplaysChanged, object: nil)
+
+        observers.append(NotificationCenter.default.addObserver(forName: .chibiResDisplaysChanged, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                guard !self.sessionController.shouldIgnoreReconfigurationCallback() else { return }
+                self.scheduleRefresh()
             }
-        }, nil)
-        observers.append(NotificationCenter.default.addObserver(forName: .chibiResDisplaysChanged, object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { AppModel.shared.scheduleRefresh() }
         })
         let workspace = NSWorkspace.shared.notificationCenter
-        observers.append(workspace.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { note in
+        observers.append(workspace.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] note in
             let bundleID = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
-            MainActor.assumeIsolated { AppModel.shared.applicationActivated(bundleID) }
+            MainActor.assumeIsolated { self?.applicationActivated(bundleID) }
         })
-        observers.append(workspace.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) { note in
+        observers.append(workspace.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) { [weak self] note in
             let bundleID = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
-            MainActor.assumeIsolated { AppModel.shared.applicationTerminated(bundleID) }
+            MainActor.assumeIsolated { self?.applicationTerminated(bundleID) }
         })
         registerHotkeys()
+
+        DispatchQueue.main.async { [weak self] in
+            self?.startDisplayReconfigurationMonitoring()
+        }
+    }
+
+    private func startDisplayReconfigurationMonitoring() {
+        guard !reconfigRegistered else { return }
+        reconfigRegistered = true
+        CGDisplayRegisterReconfigurationCallback(displayReconfigurationCallback, nil)
     }
 
     var persistence: ConfigurePersistence { document.persistence == "session" ? .session : .permanent }
@@ -70,11 +91,12 @@ final class AppModel {
     func scheduleRefresh() {
         guard !refreshScheduled else { return }
         refreshScheduled = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
             MainActor.assumeIsolated {
-                AppModel.shared.refreshScheduled = false
+                guard let self else { return }
+                self.refreshScheduled = false
                 HardwareService.invalidate()
-                AppModel.shared.refresh()
+                self.refresh()
             }
         }
     }
@@ -94,7 +116,7 @@ final class AppModel {
 
     func modes(for display: Display, hiDPIOnly: Bool = false, refresh: Double? = nil) -> [DisplayMode] {
         (modes[display.id] ?? []).filter { mode in
-            (!hiDPIOnly || mode.isHiDPI) && (refresh == nil || abs(mode.refreshRate - refresh!) < 0.5)
+            (!hiDPIOnly || mode.isHiDPI) && (refresh == nil || abs(mode.refreshRate - (refresh ?? 0)) < 0.5)
         }
     }
 
@@ -118,50 +140,25 @@ final class AppModel {
     }
 
     func setMode(_ mode: DisplayMode, on display: Display, confirm: Bool = true) {
-        guard let previous = display.currentMode, previous.modeNumber != mode.modeNumber || previous.width != mode.width else { return }
-        do {
-            try DisplayService.setMode(mode, on: display.id, persistence: persistence)
-            log("\(display.name): \(previous.resolutionLabel) → \(mode.resolutionLabel)\(mode.isHiDPI ? " HiDPI" : "") @ \(mode.refreshLabel)")
-            if confirm { beginRevertCountdown(PendingRevert(displayID: display.id, displayName: display.name, previous: previous, applied: mode, secondsLeft: 15)) }
-        } catch {
-            lastError = error.localizedDescription
+        let outcome = sessionController.setMode(mode, on: display.id, persistence: persistence, confirm: confirm)
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
         }
-        scheduleRefresh()
-    }
-
-    private func beginRevertCountdown(_ pending: PendingRevert) {
-        revertTimer?.invalidate()
-        pendingRevert = pending
-        showConfirmationPanel()
-        revertTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-            MainActor.assumeIsolated { AppModel.shared.tickRevert() }
-        }
-    }
-
-    private func tickRevert() {
-        guard var pending = pendingRevert else { return }
-        pending.secondsLeft -= 1
-        if pending.secondsLeft <= 0 { revertPendingMode() } else { pendingRevert = pending }
     }
 
     func keepPendingMode() {
-        revertTimer?.invalidate()
-        pendingRevert = nil
-        panel?.orderOut(nil)
+        sessionController.confirmPendingChange()
     }
 
     func revertPendingMode() {
-        revertTimer?.invalidate()
-        guard let pending = pendingRevert else { return }
-        pendingRevert = nil
-        panel?.orderOut(nil)
-        do {
-            try DisplayService.setMode(pending.previous, on: pending.displayID, persistence: persistence)
-            log("\(pending.displayName): reverted to \(pending.previous.resolutionLabel)")
-        } catch {
-            lastError = error.localizedDescription
+        let outcome = sessionController.revertPendingChange()
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
         }
-        scheduleRefresh()
     }
 
     private func showConfirmationPanel() {
@@ -178,10 +175,10 @@ final class AppModel {
     }
 
     func apply(_ set: DisplaySet) {
-        let problems = DisplaySetEngine.apply(set, persistence: persistence)
-        log("Applied display set “\(set.name)”" + (problems.isEmpty ? "" : " with issues: " + problems.joined(separator: "; ")))
+        let problems = sessionController.applySet(set, persistence: persistence)
         lastError = problems.isEmpty ? nil : problems.joined(separator: "\n")
-        scheduleRefresh()
+        HardwareService.invalidate()
+        refresh()
     }
 
     func captureSet(named name: String) {
@@ -217,6 +214,7 @@ final class AppModel {
     }
 
     private func applicationActivated(_ bundleID: String?) {
+        guard sessionController.pendingChange == nil else { return }
         guard let bundleID, let rule = document.appRules.first(where: { $0.bundleIdentifier == bundleID }),
               let set = document.displaySets.first(where: { $0.id == rule.displaySetID }) else { return }
         if rule.revertOnQuit, ruleSnapshots[bundleID] == nil {
@@ -226,6 +224,7 @@ final class AppModel {
     }
 
     private func applicationTerminated(_ bundleID: String?) {
+        guard sessionController.pendingChange == nil else { return }
         guard let bundleID, let snapshot = ruleSnapshots.removeValue(forKey: bundleID) else { return }
         apply(snapshot)
     }
@@ -239,44 +238,49 @@ final class AppModel {
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 
-    func setRotation(_ degrees: Int, display: Display) {
-        do {
-            try RotationService.setRotation(degrees, display: display.id)
-            log("\(display.name): rotated to \(degrees)°")
-        } catch { lastError = error.localizedDescription }
-        scheduleRefresh()
+    func setRotation(_ degrees: Int, display: Display, confirm: Bool = true) {
+        let outcome = sessionController.setRotation(degrees, display: display.id, confirm: confirm)
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
+        }
     }
 
-    func setMirroring(_ display: Display, master: Display?) {
-        do {
-            try DisplayService.mirror(display.id, of: master?.id)
-            log(master.map { "\(display.name) now mirrors \($0.name)" } ?? "\(display.name): mirroring off")
-        } catch { lastError = error.localizedDescription }
-        scheduleRefresh()
+    func setMirroring(_ display: Display, master: Display?, confirm: Bool = true) {
+        let outcome = sessionController.setMirroring(display.id, master: master?.id, confirm: confirm)
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
+        }
     }
 
-    func setEnabled(_ enabled: Bool, display: Display) {
-        do {
-            try DisplayService.setEnabled(enabled, display: display.id)
-            log("\(display.name): \(enabled ? "enabled" : "disabled")")
-        } catch { lastError = error.localizedDescription }
-        scheduleRefresh()
+    func setEnabled(_ enabled: Bool, display: Display, confirm: Bool = true) {
+        let outcome = sessionController.setEnabled(enabled, display: display.id, confirm: confirm && !enabled)
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
+        }
     }
 
     func setMain(_ display: Display) {
-        do {
-            try DisplayService.setMain(display.id)
-            log("\(display.name) is now the main display")
-        } catch { lastError = error.localizedDescription }
-        scheduleRefresh()
+        let outcome = sessionController.setMain(display.id)
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
+        }
     }
 
     func arrange(_ origins: [CGDirectDisplayID: CGPoint]) {
-        do {
-            try DisplayService.setOrigins(origins)
-            log("Display arrangement updated")
-        } catch { lastError = error.localizedDescription }
-        scheduleRefresh()
+        let outcome = sessionController.arrange(origins)
+        lastError = sessionController.lastError
+        if outcome == .applied {
+            HardwareService.invalidate()
+            refresh()
+        }
     }
 
     func refreshHelperStatus() { helperStatus = HelperClient.shared.status }

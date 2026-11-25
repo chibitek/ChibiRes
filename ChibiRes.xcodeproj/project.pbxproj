@@ -21,6 +21,7 @@
 		67D24C5ABF8FB2C2992F30D4 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE38B14E0D3FF46241617E61 /* AppModel.swift */; };
 		77E89D3127870B0C419B7024 /* HotkeyCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EC16241831D93E86D4D884 /* HotkeyCenter.swift */; };
 		77EEC3F6130C221D0125C17E /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFA4D43F14ABE8F51F7FB51 /* MainWindow.swift */; };
+		81D007A62555987BEEBB3A40 /* SessionControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 685B4C7A857615CEDC1A8673 /* SessionControllerTests.swift */; };
 		8F0513F02E0E5119DF314A45 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9E19A5D653986C8631B952 /* Intents.swift */; };
 		95EEA36D637EEB38FC355854 /* EDIDTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58DE4B7012EA4EB6A6F58C3 /* EDIDTests.swift */; };
 		96BCFCCE299F9BFC1DEC6B07 /* ChibiResCore in Frameworks */ = {isa = PBXBuildFile; productRef = 05BDEF5CDD971FD808AD4038 /* ChibiResCore */; };
@@ -82,6 +83,7 @@
 		578A7999FCA0A1A96E992FA9 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		5E478032D3BBB847455EF9A5 /* ChibiResHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = ChibiResHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		5FAC3A838DF375BDC1866A7F /* ChibiRes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChibiRes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		685B4C7A857615CEDC1A8673 /* SessionControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionControllerTests.swift; sourceTree = "<group>"; };
 		725AACB5C5417A8A7913CC7C /* ChibiRes.sdef */ = {isa = PBXFileReference; path = ChibiRes.sdef; sourceTree = "<group>"; };
 		7AEEE74938114DA66897C6C7 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		876B485612D7F79F7A3538B9 /* MenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContent.swift; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 			children = (
 				F58DE4B7012EA4EB6A6F58C3 /* EDIDTests.swift */,
 				9818677338F6913AF78922FA /* ModelTests.swift */,
+				685B4C7A857615CEDC1A8673 /* SessionControllerTests.swift */,
 			);
 			path = ChibiResCoreTests;
 			sourceTree = "<group>";
@@ -391,6 +394,7 @@
 			files = (
 				95EEA36D637EEB38FC355854 /* EDIDTests.swift in Sources */,
 				4493CCD7AE28284CF70B7672 /* ModelTests.swift in Sources */,
+				81D007A62555987BEEBB3A40 /* SessionControllerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
